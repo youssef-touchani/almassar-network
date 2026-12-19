@@ -25,7 +25,7 @@ sudo bash scripts/04_test.sh
 sudo bash scripts/99_teardown.sh
 ```
 
-Every push also builds the network and runs the 39 tests on a GitHub machine: see the Actions tab.
+Every push also builds the network and runs the 39 tests on a GitHub machine: see the Actions tab. Saved result: [39 passed, 0 failed](results/corrected_scripts.txt).
 
 ## 37 tests passed and nothing worked
 

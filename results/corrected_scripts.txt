@@ -1,0 +1,49 @@
+# Corrected scripts, run by GitHub Actions on Ubuntu 24.04, 19 December 2026.
+# https://github.com/youssef-touchani/almassar-network/actions/runs/50507118358
+
+## Addresses
+PASS purchases received an address from DHCP
+PASS purchases reaches its gateway
+PASS clients received an address from DHCP
+PASS clients reaches its gateway
+PASS hr received an address from DHCP
+PASS hr reaches its gateway
+## DNS
+PASS purchases resolves www.almassar.local
+PASS clients resolves www.almassar.local
+PASS hr resolves www.almassar.local
+PASS reverse lookup works
+PASS unknown internal name is not invented
+PASS zone transfer refused
+## HTTPS
+PASS purchases opens the portal, certificate checked
+PASS clients opens the portal, certificate checked
+PASS hr opens the portal, certificate checked
+PASS without our CA the certificate is refused
+PASS HTTP redirects to HTTPS
+PASS TLS 1.1 refused
+## FTPS
+PASS purchases sees only its own folder
+PASS purchases uploads a file
+PASS purchases downloads the same file
+PASS clients sees only its own folder
+PASS clients uploads a file
+PASS clients downloads the same file
+PASS hr sees only its own folder
+PASS hr uploads a file
+PASS hr downloads the same file
+PASS login without encryption refused
+PASS wrong password refused
+PASS hr cannot leave its folder
+## Separation between departments
+PASS HR reaches its own server
+PASS purchases can ping HR
+PASS purchases cannot open the HR server
+PASS clients cannot open the HR server
+## Internet through NAT
+PASS purchases opens an external site by name
+PASS clients opens an external site by name
+PASS hr opens an external site by name
+PASS cutting the uplink cuts the Internet
+PASS it works again after reconnecting
+39 passed, 0 failed
