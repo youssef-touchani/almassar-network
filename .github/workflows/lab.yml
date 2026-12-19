@@ -11,6 +11,10 @@ jobs:
           sudo chmod +x /usr/sbin/policy-rc.d
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends nginx-light vsftpd isc-dhcp-server isc-dhcp-client bind9 bind9-dnsutils iptables iputils-ping
+      - name: Remove Docker, which uses the same addresses
+        run: |
+          sudo systemctl stop docker.socket docker
+          sudo ip link delete docker0
       - name: Build the network
         run: sudo bash scripts/up.sh
       - name: Test it
