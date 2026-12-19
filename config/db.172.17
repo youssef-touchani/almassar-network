@@ -1,0 +1,7 @@
+$TTL 3600
+@    IN SOA ns1.almassar.local. admin.almassar.local. ( 2026121901 3600 900 604800 300 )
+@    IN NS  ns1.almassar.local.
+2.0  IN PTR ns1.almassar.local.
+1.1  IN PTR gw-purchases.almassar.local.
+1.4  IN PTR gw-clients.almassar.local.
+1.6  IN PTR gw-hr.almassar.local.

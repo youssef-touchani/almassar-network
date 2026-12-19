@@ -1,0 +1,9 @@
+$TTL 3600
+@    IN SOA ns1.almassar.local. admin.almassar.local. ( 2026121901 3600 900 604800 300 )
+@    IN NS  ns1.almassar.local.
+ns1  IN A   172.17.0.2
+www  IN A   172.17.0.2
+ftp  IN A   172.17.0.2
+gw-purchases IN A 172.17.1.1
+gw-clients   IN A 172.17.4.1
+gw-hr        IN A 172.17.6.1

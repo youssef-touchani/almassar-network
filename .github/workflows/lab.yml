@@ -1,0 +1,23 @@
+name: lab
+on: [push, workflow_dispatch]
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the servers without starting them
+        run: |
+          printf '#!/bin/sh\nexit 101\n' | sudo tee /usr/sbin/policy-rc.d > /dev/null
+          sudo chmod +x /usr/sbin/policy-rc.d
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends nginx-light vsftpd isc-dhcp-server isc-dhcp-client bind9 bind9-dnsutils iptables iputils-ping
+      - name: Build the network
+        run: sudo bash scripts/up.sh
+      - name: Test it
+        run: sudo bash scripts/04_test.sh
+      - name: Logs if something failed
+        if: failure()
+        run: sudo sh -c 'tail -n 30 /run/almassar/*.log; ip netns exec backbone iptables -L FORWARD -nv'
+      - name: Remove it
+        if: always()
+        run: sudo bash scripts/99_teardown.sh && test -z "$(ip netns list)"

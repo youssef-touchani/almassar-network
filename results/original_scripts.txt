@@ -1,0 +1,63 @@
+# Saved April scripts, run on 19 December 2026 in an isolated copy of Ubuntu 24.04.
+# The packages were already installed and systemctl was replaced by a small script that starts each server.
+# The machine had no Internet access, so the NAT failure proves nothing by itself. The missing route below does.
+# dhcp code 124 means that no address arrived within 8 seconds.
+
+  [PASS] Namespace 'purchases' exists
+  [PASS] Namespace 'clients' exists
+  [PASS] Namespace 'hr' exists
+  [PASS] Namespace 'backbone' exists
+  [PASS] Namespace 'services' exists
+  [PASS] backbone has IP 172.17.1.1 on veth-pur-bb
+  [PASS] backbone has IP 172.17.4.1 on veth-cli-bb
+  [PASS] backbone has IP 172.17.6.1 on veth-hr-bb
+  [PASS] backbone has IP 172.17.0.1 on veth-svc-bb
+  [PASS] purchases has IP 172.17.1.2 on veth-pur-in
+  [PASS] clients has IP 172.17.4.2 on veth-cli-in
+  [PASS] hr has IP 172.17.6.2 on veth-hr-in
+  [PASS] services has IP 172.17.0.2 on veth-svc-in
+  [PASS] Purchases can ping backbone
+  [PASS] Clients can ping backbone
+  [PASS] HR can ping backbone
+  [PASS] Purchases can reach Clients (inter-dept)
+  [PASS] Purchases can reach HR (inter-dept)
+  [PASS] Clients can reach HR (inter-dept)
+  [PASS] DHCP server is running (in backbone namespace)
+  [PASS] DHCP config has subnet 172.17.1.0
+  [PASS] DHCP config has subnet 172.17.4.0
+  [PASS] DHCP config has subnet 172.17.6.0
+  [PASS] DNS server (bind9) is running
+  [PASS] DNS resolves www.almassar.local
+  [PASS] DNS resolves ftp.almassar.local
+  [PASS] DNS resolves ns1.almassar.local
+  [PASS] IP forwarding is ON
+  [PASS] NAT masquerade rule exists
+  [FAIL] NAT BROKEN — 'purchases' cannot reach 8.8.8.8 — check iptables FORWARD rules
+  [PASS] FORWARD rules for 172.17.0.0/16 exist
+  [PASS] Nginx is running
+  [PASS] SSL certificate file exists
+  [PASS] HTTPS page loads correctly
+  [FAIL] vsftpd is NOT running — run: systemctl start vsftpd
+  [PASS] FTPS SSL certificate exists
+  [PASS] FTP user 'ftp_purchases' exists
+  [PASS] FTP user 'ftp_clients' exists
+  [PASS] FTP user 'ftp_hr' exists
+  [FAIL] FTPS real connection FAILED — check vsftpd config or certificate
+  [FAIL] FTPS upload FAILED
+  [FAIL] FTPS download FAILED
+  RESULTS: 37 passed, 5 failed
+--- Checks from inside the purchases department
+from purchases:
+;; communications error to 172.17.0.2#53: connection refused
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @172.17.0.2 www.almassar.local +short +time=1 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; no servers could be reached
+https code 7
+backbone routes:
+172.17.0.0/24 dev veth-svc-bb proto kernel scope link src 172.17.0.1 
+172.17.1.0/24 dev veth-pur-bb proto kernel scope link src 172.17.1.1 
+172.17.4.0/24 dev veth-cli-bb proto kernel scope link src 172.17.4.1 
+172.17.6.0/24 dev veth-hr-bb proto kernel scope link src 172.17.6.1 
+dhcp code 124
